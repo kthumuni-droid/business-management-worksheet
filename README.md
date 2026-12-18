@@ -12,6 +12,19 @@ A professional, responsive inventory and sales worksheet for Kenyan small busine
 - SQLite-backed sales API
 - CSV export, JSON backup/restore, blank-sheet mode, and print/PDF output
 
+## Starting inventory
+
+The worksheet starts with these products in the inventory register. Opening quantities and
+values are zero, so enter current stock and prices when you begin using the sheet.
+
+| Item | Category | Opening quantity | Opening value |
+| --- | --- | ---: | ---: |
+| Printed Notebook | Stationery | 0 | 0 |
+| Ballpoint Pen | Stationery | 0 | 0 |
+| A4 Paper | Stationery | 0 | 0 |
+| Stapler | Office Supply | 0 | 0 |
+| File Folder | Office Supply | 0 | 0 |
+
 ## Run locally
 
 ```bash

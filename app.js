@@ -9,12 +9,13 @@ const defaultState = {
   vat: true,
   taxRate: 16,
   inventory: [
-    { name: "Sample Item", category: "General", qtyIn: 10, unitCost: 100, sellPrice: 150, qtySold: 3, notes: "Note" }
+    { name: "Printed Notebook", category: "Stationery", qtyIn: 0, unitCost: 0, sellPrice: 0, qtySold: 0, notes: "" },
+    { name: "Ballpoint Pen", category: "Stationery", qtyIn: 0, unitCost: 0, sellPrice: 0, qtySold: 0, notes: "" },
+    { name: "A4 Paper", category: "Stationery", qtyIn: 0, unitCost: 0, sellPrice: 0, qtySold: 0, notes: "" },
+    { name: "Stapler", category: "Office Supply", qtyIn: 0, unitCost: 0, sellPrice: 0, qtySold: 0, notes: "" },
+    { name: "File Folder", category: "Office Supply", qtyIn: 0, unitCost: 0, sellPrice: 0, qtySold: 0, notes: "" }
   ],
-  sales: [
-    { date: "12/18/2026", itemId: 0, qty: 2, paymentMode: "M-Pesa Prompt / Ref", reference: "DEMO01023DAF", cashKes: 0, cashUsd: 0, receivedOverride: 300 },
-    { date: "12/18/2026", itemId: 0, qty: 1, paymentMode: "Cash (USD)", reference: "Code / message", cashKes: 0, cashUsd: 2, receivedOverride: null }
-  ]
+  sales: []
 };
 
 let state = structuredClone(defaultState);
