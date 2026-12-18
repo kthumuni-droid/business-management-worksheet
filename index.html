@@ -3,190 +3,151 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Business Management Worksheet</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f6f50%22/><text x=%228%22 y=%2212%22 text-anchor=%22middle%22 font-size=%2210%22 fill=%22white%22>+</text></svg>" />
+    <meta name="theme-color" content="#17231d" />
+    <title>Ledgerly — Business Management</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%232f6b50%22/><path d=%22M4 11V5h2v6zm3 0V7h2v4zm3 0V3h2v8z%22 fill=%22white%22/></svg>" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">INVENTORY &amp; SALES TRACKER</p>
-          <h1>Business Management Worksheet</h1>
-          <p class="topbar-subtitle">A professional, editable tracker for stock, sales, profit, and payments.</p>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 20V9h4v11H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4Z"/></svg>
+          </span>
+          <span>Ledgerly</span>
         </div>
-        <div class="top-actions">
-            <span class="save-status" id="saveStatus" role="status">Saved</span>
-          <button class="btn btn-outline" id="accountBtn" type="button">Sign in</button>
-          <button class="btn btn-primary" id="mpesaTopBtn" type="button">M-Pesa STK <span>(Demo)</span></button>
-          <button class="btn btn-outline" id="printBtn" type="button">Print / Save PDF</button>
-        </div>
-      </header>
 
-      <div class="pro-bar" id="pro-bar">
-        <div class="tab-actions">
-          <button type="button" data-pro-tab="all">All</button>
-          <button type="button" data-pro-tab="inventory">Inventory</button>
-          <button type="button" data-pro-tab="sales">Sales</button>
-          <button type="button" data-pro-tab="summary">Summary</button>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <button class="nav-item active" type="button" data-page="dashboard"><span data-icon="grid"></span><span>Dashboard</span></button>
+          <button class="nav-item" type="button" data-page="inventory"><span data-icon="box"></span><span>Inventory</span></button>
+          <button class="nav-item" type="button" data-page="sales"><span data-icon="cart"></span><span>Sales</span></button>
+          <button class="nav-item" type="button" data-page="customers"><span data-icon="users"></span><span>Customers</span></button>
+          <button class="nav-item" type="button" data-page="expenses"><span data-icon="receipt"></span><span>Expenses</span></button>
+          <button class="nav-item" type="button" data-page="reports"><span data-icon="chart"></span><span>Reports</span></button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="nav-item" type="button" data-page="settings"><span data-icon="settings"></span><span>Settings</span></button>
+          <button class="profile-button" id="accountBtn" type="button">
+            <span class="avatar" id="accountAvatar">BM</span>
+            <span class="profile-copy"><strong id="accountName">Business owner</strong><small id="accountRole">Local account</small></span>
+            <span data-icon="chevron"></span>
+          </button>
         </div>
-        <span id="pro-fx" class="pro-badge">1 USD = 130 KES</span>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation"><span data-icon="menu"></span></button>
+          <div class="search-wrap">
+            <span data-icon="search"></span>
+            <input id="globalSearch" type="search" placeholder="Search anything..." aria-label="Search" />
+            <kbd>⌘ K</kbd>
+          </div>
+          <div class="topbar-actions">
+            <span class="save-status" id="saveStatus">Live</span>
+            <button class="icon-button" id="notificationBtn" type="button" aria-label="Notifications"><span data-icon="bell"></span><i></i></button>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <section class="page active" id="page-dashboard">
+            <div class="page-heading">
+              <div><p class="eyebrow">OVERVIEW</p><h1>Business dashboard</h1></div>
+              <div class="heading-actions">
+                <button class="button secondary" id="exportReportBtn" type="button"><span data-icon="download"></span> Export report</button>
+                <button class="button primary" type="button" data-add="sale"><span data-icon="plus"></span> Add sale</button>
+              </div>
+            </div>
+            <div id="dashboardContent"></div>
+          </section>
+
+          <section class="page" id="page-inventory">
+            <div class="page-heading">
+              <div><p class="eyebrow">PRODUCTS &amp; SERVICES</p><h1>Inventory</h1></div>
+              <button class="button primary" type="button" data-add="inventory"><span data-icon="plus"></span> Add item</button>
+            </div>
+            <div class="filter-bar">
+              <div class="field-search"><span data-icon="search"></span><input id="inventorySearch" type="search" placeholder="Search inventory" /></div>
+              <select id="inventoryCategory" aria-label="Filter category"><option value="">All categories</option></select>
+              <select id="inventoryStatus" aria-label="Filter stock status"><option value="">All stock</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="available">Available</option></select>
+            </div>
+            <div id="inventoryContent"></div>
+          </section>
+
+          <section class="page" id="page-sales">
+            <div class="page-heading">
+              <div><p class="eyebrow">TRANSACTIONS</p><h1>Sales</h1></div>
+              <button class="button primary" type="button" data-add="sale"><span data-icon="plus"></span> Add sale</button>
+            </div>
+            <div id="salesContent"></div>
+          </section>
+
+          <section class="page" id="page-customers">
+            <div class="page-heading">
+              <div><p class="eyebrow">CLIENT DIRECTORY</p><h1>Customers</h1></div>
+              <button class="button primary" type="button" data-add="customer"><span data-icon="plus"></span> Add customer</button>
+            </div>
+            <div id="customersContent"></div>
+          </section>
+
+          <section class="page" id="page-expenses">
+            <div class="page-heading">
+              <div><p class="eyebrow">CASH OUTFLOW</p><h1>Expenses</h1></div>
+              <button class="button primary" type="button" data-add="expense"><span data-icon="plus"></span> Add expense</button>
+            </div>
+            <div id="expensesContent"></div>
+          </section>
+
+          <section class="page" id="page-reports">
+            <div class="page-heading">
+              <div><p class="eyebrow">ANALYTICS</p><h1>Reports</h1></div>
+              <button class="button secondary" id="printReportBtn" type="button"><span data-icon="download"></span> Print / PDF</button>
+            </div>
+            <div id="reportsContent"></div>
+          </section>
+
+          <section class="page" id="page-settings">
+            <div class="page-heading">
+              <div><p class="eyebrow">BUSINESS PROFILE</p><h1>Settings</h1></div>
+            </div>
+            <div id="settingsContent"></div>
+          </section>
+        </main>
       </div>
+    </div>
 
-      <section class="document-card">
-        <div class="business-fields">
-          <label>Business name<input id="businessName" type="text" placeholder="Enter business name" /></label>
-          <label>Owner / manager<input id="ownerName" type="text" placeholder="Enter owner or manager" /></label>
-          <label>Period / month<input id="periodMonth" type="text" value="December 2026" /></label>
-          <label>USD to KES rate<div class="input-prefix"><span>1 USD =</span><input id="usdRate" type="number" min="0" step="0.01" value="130" /><b>KES</b></div></label>
+    <dialog class="modal" id="crudModal">
+      <form id="crudForm">
+        <div class="modal-heading">
+          <div><p class="eyebrow" id="modalEyebrow">NEW RECORD</p><h2 id="modalTitle">Add record</h2></div>
+          <button class="icon-button" type="button" id="modalClose" aria-label="Close"><span data-icon="close"></span></button>
         </div>
-
-        <div class="toolbar">
-          <div class="segment" aria-label="Business tier">
-            <button class="segment-btn active" type="button" data-tier="small">Small Business</button>
-            <button class="segment-btn" type="button" data-tier="enterprise">Enterprise</button>
-          </div>
-          <label class="vat-toggle"><input id="vatToggle" type="checkbox" checked /> <span>Apply 16% VAT</span></label>
-          <div class="toolbar-actions">
-            <button class="btn btn-small" id="exportBtn" type="button">Export CSV</button>
-            <button class="btn btn-small" id="backupBtn" type="button">Backup JSON</button>
-            <button class="btn btn-small" id="restoreBtn" type="button">Restore JSON</button>
-            <button class="btn btn-small" id="blankBtn" type="button">Blank Sheet</button>
-          </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer">
+          <button class="button secondary" type="button" id="modalCancel">Cancel</button>
+          <button class="button primary" type="submit" id="modalSubmit">Save record</button>
         </div>
-        <input id="restoreInput" type="file" accept=".json,application/json" hidden />
-
-        <div class="kpi-strip">
-          <div><span>Gross margin</span><strong id="grossMargin">33.3%</strong></div>
-          <div><span>Inventory VAT (16%)</span><strong id="inventoryVat">0.00</strong></div>
-          <div><span>Low-stock items</span><strong id="lowStock">0</strong></div>
-          <div><span>Audit status</span><strong class="ok" id="auditStatus">OK</strong></div>
-        </div>
-
-        <section class="worksheet-section">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">STOCK REGISTER</p>
-              <h2>Inventory — Available Items</h2>
-            </div>
-            <button class="btn btn-accent" id="addItemBtn" type="button">+ Add Item</button>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table" id="inventoryTable">
-              <thead>
-                <tr>
-                  <th>#</th><th>Item / Product / Service</th><th>Category</th><th>Qty in</th>
-                  <th>Unit cost (KES)</th><th>Selling price (KES)</th><th>Qty sold</th>
-                  <th>Available stock</th><th>Stock value (KES)</th><th>Status</th><th>Notes</th><th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="inventoryBody"></tbody>
-              <tfoot id="inventoryFoot"></tfoot>
-            </table>
-          </div>
-        </section>
-
-        <section class="worksheet-section">
-          <div class="section-heading sales-heading">
-            <div>
-              <p class="section-kicker">TRANSACTION REGISTER</p>
-              <h2>Sales &amp; Payments</h2>
-            </div>
-            <button class="btn btn-accent" id="addSaleBtn" type="button">+ Add Sale</button>
-          </div>
-
-          <div class="tax-summary">
-            <div class="tax-state"><span>Tax</span><strong id="taxState">On</strong></div>
-            <div class="tax-rate"><span>Rate</span><button id="taxMinus" type="button">−</button><strong id="taxRate">16%</strong><button id="taxPlus" type="button">+</button></div>
-            <div><span>Taxable amount</span><strong id="taxableAmount">450.00</strong></div>
-            <div><span>Tax total</span><strong id="taxTotal">72.00</strong></div>
-          </div>
-          <div class="tax-breakdown" id="taxBreakdown"></div>
-
-          <div class="table-wrap sales-wrap">
-            <table class="data-table sales-table" id="salesTable">
-              <thead>
-                <tr>
-                  <th>Date</th><th>Item / Service</th><th>Category</th><th>Qty</th><th>Unit cost</th>
-                  <th>Selling price</th><th>Total sales</th><th>Taxable amount</th><th>Tax</th>
-                  <th>Profit</th><th>Payment mode</th><th>M-Pesa / PIN / Ref</th><th>Cash KES</th>
-                  <th>Cash USD</th><th>Received KES eq.</th><th>Balance / Change</th><th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="salesBody"></tbody>
-              <tfoot id="salesFoot"></tfoot>
-            </table>
-          </div>
-        </section>
-
-        <section class="summary-grid">
-          <div class="payment-summary">
-            <p class="section-kicker">PAYMENT &amp; CASH SUMMARY</p>
-            <table>
-              <tbody>
-                <tr><th>Cash (KES)</th><td id="summaryCashKes">0.00</td></tr>
-                <tr><th>Cash (USD)</th><td id="summaryCashUsd">2.00</td></tr>
-                <tr><th>M-Pesa / PIN / Message (KES Eq.)</th><td id="summaryMpesa">300.00</td></tr>
-                <tr><th>Bank / Other (KES Eq.)</th><td id="summaryBank">0.00</td></tr>
-                <tr class="total"><th>Total received (KES Equivalent)</th><td id="summaryReceived">560.00</td></tr>
-                <tr><th>Total Sales (KES)</th><td id="pro-sales">450.00</td></tr>
-                <tr><th>Variance / Change (KES)</th><td id="pro-var">110.00</td></tr>
-                <tr><th>Shift Status</th><td><span id="pro-status" class="pro-badge">Over / Change</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="formula-card">
-            <p class="section-kicker">FORMULA</p>
-            <p><strong>KES Equivalent</strong> = Cash (KES) + (Cash USD × USD to KES Rate) + non-cash received amounts.</p>
-          </div>
-        </section>
-
-        <section class="quick-guide">
-          <p class="section-kicker">QUICK GUIDE</p>
-          <div class="guide-grid">
-            <span><b>Available Stock</b> = Qty In − Qty Sold</span>
-            <span><b>Profit</b> = (Selling Price − Unit Cost) × Qty Sold</span>
-            <span><b>Total Sales</b> = Selling Price × Qty</span>
-            <span><b>Tax</b> = Taxable Amount × Tax Rate</span>
-            <span><b>Balance</b> = Received − Total Sales</span>
-          </div>
-          <p class="demo-note">Demo vs. Live M-Pesa: Totals update locally in your browser. Real M-Pesa STK Push requires a secure backend callback server.</p>
-        </section>
-
-        <footer class="signoff">
-          <span>Prepared by: <b></b></span>
-          <span>Signature: <b></b></span>
-          <span>Date: <b></b></span>
-        </footer>
-        <p class="reconcile" id="reconcileStatus">● Reconciled: Summary matches rows (Client-side mode)</p>
-      </section>
-    </main>
-
-    <dialog id="stkDialog">
-      <form method="dialog" id="stkForm">
-        <div class="dialog-heading">
-          <div><p class="section-kicker">DEMO PAYMENT</p><h3>M-Pesa STK Push</h3></div>
-          <button class="dialog-close" value="cancel" aria-label="Close">×</button>
-        </div>
-        <label>Phone number<input id="stkPhone" type="tel" value="254700000000" /></label>
-        <label>Amount (KES)<input id="stkAmount" type="number" min="1" value="300" /></label>
-        <button class="btn btn-primary full" id="stkSendBtn" value="default">Send demo prompt</button>
       </form>
     </dialog>
 
-    <dialog id="loginDialog">
-      <form method="dialog" id="loginForm">
-        <div class="dialog-heading">
-          <div><p class="section-kicker">SECURE SESSION</p><h3>Sign in</h3></div>
-          <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+    <dialog class="modal login-modal" id="loginModal">
+      <form id="loginForm">
+        <div class="modal-heading">
+          <div><p class="eyebrow">SECURE SESSION</p><h2>Sign in</h2></div>
+          <button class="icon-button" type="button" id="loginClose" aria-label="Close"><span data-icon="close"></span></button>
         </div>
-        <label>Username<input id="loginUsername" type="text" autocomplete="username" value="owner" /></label>
-        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" /></label>
-        <p id="loginError" class="login-error" role="alert"></p>
-        <button class="btn btn-primary full" id="loginSubmitBtn" value="default">Sign in</button>
+        <div class="modal-body">
+          <label class="form-field">Username<input id="loginUsername" name="username" autocomplete="username" required /></label>
+          <label class="form-field">Password<input id="loginPassword" name="password" type="password" autocomplete="current-password" required /></label>
+          <p class="form-error" id="loginError" role="alert"></p>
+        </div>
+        <div class="modal-footer"><button class="button primary full-width" type="submit">Sign in</button></div>
       </form>
     </dialog>
 
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
     <script src="app.js"></script>
   </body>
 </html>

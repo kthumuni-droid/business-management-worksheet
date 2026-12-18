@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
-    "seed:users": "node scripts/seed-users.js"
+    "seed:users": "node scripts/seed-users.js",
+    "check": "node --check app.js && node --check src/server.js && node --check security.js",
+    "test": "npm run check"
   },
   "dependencies": {
     "better-sqlite3": "^12.5.0",

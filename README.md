@@ -1,43 +1,27 @@
-# Business Management Worksheet
+# Ledgerly Business Management Platform
 
-A complete, responsive inventory and sales workspace for Kenyan small businesses. It is ready to use in a browser and includes inventory control, sales entry, payment reconciliation, tax calculations, exports, backups, printing, and signed user sessions.
+Ledgerly is a responsive business management platform based on the original **Business Management Worksheet** project for Kenyan small businesses. The project preserves its inventory and sales tracking purpose while adding a modern dashboard, customer records, expense tracking, reports, and SQLite-backed persistence.
 
-## Workspace features
+## Features
 
-- **Inventory register:** Add, edit, and remove products or services; track quantity in, quantity sold, unit cost, selling price, available stock, stock value, notes, and stock status.
-- **Sales register:** Record dates, quantities, payment modes, references, KES cash, USD cash, tax, profit, balances, and totals.
-- **Payment tracking:** Monitor cash in KES, cash in USD, M-Pesa/PIN/message totals, bank payments, and total received KES equivalent.
-- **Automatic calculations:** Available stock, stock value, VAT, taxable amount, sales, profit, gross margin, exchange-rate conversion, and over/short reconciliation.
-- **Payment safety:** Duplicate M-Pesa reference checks are enforced by both the worksheet and SQLite-backed sales API.
-- **Signed sessions:** Owner and cashier roles are supported through secure signed, HTTP-only session cookies.
-- **Data controls:** Browser autosave, CSV export, JSON backup and restore, blank-sheet mode, and print/save-as-PDF output.
-- **Responsive workspace:** Desktop, tablet, and mobile layouts plus All, Inventory, Sales, and Summary views.
+- Business dashboard with revenue, expenses, net position, inventory value, stock alerts, trends, and recent sales
+- Inventory register with stock quantities, costs, prices, stock value, categories, and stock statuses
+- Sales register with customer selection, payment modes, references, and stock-safe transactions
+- Customer directory with contact details and notes
+- Expense register with categories, vendors, dates, and totals
+- Reports for revenue, expenses, inventory, and customer activity
+- Business settings for name, owner, currency, exchange rate, and low-stock threshold
+- Signed owner/cashier sessions and server-side role checks
+- Duplicate M-Pesa reference protection
+- CSV export and printable reports
+- Responsive desktop, tablet, and mobile layouts
 
-## Financial fields
+## Technology
 
-| Field | Calculation |
-| --- | --- |
-| Available stock | Quantity in - Quantity sold |
-| Stock value | Available stock x unit cost |
-| Total sales | Quantity x selling price |
-| Taxable amount | Total sales when VAT is enabled |
-| Tax | Taxable amount x selected tax rate |
-| Profit | (Selling price - unit cost) x quantity |
-| KES equivalent | Cash KES + (Cash USD x USD exchange rate) + non-cash received amount |
-| Balance/change | Received amount - total sales |
-| Gross margin | (Sales - cost of goods sold) / sales x 100 |
-
-## Starting inventory
-
-The sheet starts with these common stationery items. Opening quantities and values are zero; enter the business's current stock and prices when setup is complete.
-
-| Item | Category | Opening quantity | Opening value |
-| --- | --- | ---: | ---: |
-| Printed Notebook | Stationery | 0 | 0 |
-| Ballpoint Pen | Stationery | 0 | 0 |
-| A4 Paper | Stationery | 0 | 0 |
-| Stapler | Office Supply | 0 | 0 |
-| File Folder | Office Supply | 0 | 0 |
+- Node.js and Express 5
+- SQLite through `better-sqlite3`
+- Vanilla HTML, CSS, and JavaScript
+- HMAC-signed HTTP-only session cookies
 
 ## Run locally
 
@@ -49,39 +33,46 @@ npm start
 
 Open `http://localhost:3000`.
 
-Set a secret before using the server outside local development:
+Set `SESSION_SECRET` before using the server outside local development:
 
 ```env
 SESSION_SECRET=replace-with-a-long-random-secret
 PORT=3000
 ```
 
-The seed script creates `owner` and `cashier` accounts. It prints generated passwords unless `OWNER_PASSWORD` and `CASHIER_PASSWORD` are supplied through environment variables.
+`npm run seed:users` creates owner and cashier accounts and prints temporary credentials when explicit passwords are not supplied. For repeatable setup, provide `OWNER_PASSWORD` and `CASHIER_PASSWORD`:
 
-## SQLite data
+```bash
+OWNER_PASSWORD='choose-a-password' CASHIER_PASSWORD='choose-a-password' npm run seed:users
+```
 
-The server creates `db/tracker.sqlite` automatically. It stores inventory, sales, users, and audit records. Sales entries are protected by an atomic transaction that checks stock and M-Pesa reference duplicates.
+## Data storage
 
-Available API endpoints:
+SQLite data is stored in `db/tracker.sqlite`, which is excluded from Git. The server automatically creates the required tables and starter inventory records. Sales update inventory quantities in transactions and cannot oversell stock or reuse an M-Pesa reference.
+
+## API overview
 
 | Method | Endpoint | Access | Purpose |
 | --- | --- | --- | --- |
-| POST | `/api/login` | Public | Start an owner or cashier session |
-| POST | `/api/logout` | Session | End the current session |
-| GET | `/api/session` | Public | Return the current session |
-| GET | `/api/inventory` | Owner/cashier | List inventory |
-| POST | `/api/sales` | Owner/cashier | Create a stock-safe, audited sale |
+| POST | `/api/login` | Public | Start a session |
+| POST | `/api/logout` | Session | End a session |
+| GET | `/api/session` | Public | Return session state |
+| GET/PUT | `/api/settings` | Public read / owner or cashier write | Business settings |
+| GET/POST/PUT/DELETE | `/api/inventory/:id` | Public read / owner or cashier write | Inventory records |
+| GET/POST/PUT/DELETE | `/api/customers/:id` | Public read / owner or cashier write | Customer records |
+| GET/POST/PUT/DELETE | `/api/sales/:id` | Public read / owner or cashier write | Sales records |
+| GET/POST/PUT/DELETE | `/api/expenses/:id` | Public read / owner or cashier write | Expense records |
+| GET | `/api/overview` | Public | Dashboard and report totals |
 
-## First-use checklist
+## Development
 
-1. Start the server and open `http://localhost:3000`.
-2. Enter the business name, manager or owner name, reporting period, and USD exchange rate.
-3. Replace the starter products or add actual items.
-4. Enter opening quantities, unit costs, and selling prices.
-5. Record sales and select the correct payment mode.
-6. Use the Summary view or print/save a PDF for reconciliation.
-7. Export CSV or create a JSON backup before closing the worksheet.
+```bash
+npm test
+npm start
+```
 
-## M-Pesa note
+`npm test` performs JavaScript syntax checks. There is no separate build step because the application is served directly.
 
-The in-browser STK interface is a demo and does not collect or transmit real money. Totals update locally. A live STK Push integration requires Daraja credentials and a secure HTTPS callback backend that matches the generated checkout request, validates payment notifications, updates sales, and prevents duplicates.
+## Attribution
+
+This transformation builds on the original repository's `Business Management Worksheet` implementation and preserves its inventory, sales, payment, tax, export, and printing concepts. Original project identity and attribution remain with the repository author.
