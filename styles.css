@@ -1,9 +1,9 @@
 :root {
   --ink: #19231f;
   --muted: #68736d;
-  --green: #1f6f50;
-  --green-dark: #15583f;
-  --green-pale: #edf5f1;
+  --green: #276b9d;
+  --green-dark: #1f5f8d;
+  --green-pale: #edf4fa;
   --line: #dfe5e1;
   --paper: #ffffff;
   --canvas: #eef2ef;
@@ -25,11 +25,28 @@ button { cursor: pointer; }
 .app-shell { max-width: 1720px; margin: 0 auto; padding: 28px; }
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 18px;
+  margin-bottom: 16px; min-height: 150px; padding: 26px 30px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #155a87 0%, #287caf 100%);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(27, 98, 145, .12);
 }
-.topbar h1 { margin: 3px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 30px; letter-spacing: -.3px; }
+.topbar h1 { margin: 5px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 32px; letter-spacing: -.3px; }
+.topbar-subtitle { margin: 10px 0 0; font-size: 14px; opacity: .95; }
 .eyebrow, .section-kicker { margin: 0; color: var(--green); font-weight: 800; font-size: 10px; letter-spacing: 1.7px; }
+.topbar .eyebrow { color: #dcecf6; }
 .top-actions { display: flex; gap: 8px; }
+.save-status {
+  display: inline-flex; align-items: center; min-height: 38px; padding: 0 10px;
+  color: var(--green-dark); font-size: 12px; font-weight: 750;
+  border: 1px solid transparent;
+}
+.save-status::before {
+  content: ""; width: 7px; height: 7px; margin-right: 7px;
+  border-radius: 50%; background: #45a778;
+}
+.save-status.saving { color: var(--amber); }
+.save-status.saving::before { background: #d48b29; }
 .pro-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 9px 10px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 .tab-actions { display: flex; gap: 6px; }
 .tab-actions button { border: 1px solid var(--line); border-radius: 6px; background: #fff; min-height: 32px; padding: 5px 10px; font-size: 12px; font-weight: 750; }

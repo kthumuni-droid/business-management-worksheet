@@ -1,6 +1,8 @@
 import crypto from "crypto";
 import Database from "better-sqlite3";
+import fs from "fs";
 
+fs.mkdirSync("db", { recursive: true });
 const db = new Database("db/tracker.sqlite");
 
 db.exec(`

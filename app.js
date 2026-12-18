@@ -19,6 +19,8 @@ const defaultState = {
 };
 
 let state = structuredClone(defaultState);
+let saveStatusTimer;
+let stkSaleIndex = null;
 
 const $ = (id) => document.getElementById(id);
 const money = (value) => Number(value || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -26,6 +28,16 @@ const number = (value) => Number(value || 0);
 
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const status = $("saveStatus");
+  if (status) {
+    status.textContent = "Saving";
+    status.classList.add("saving");
+    window.clearTimeout(saveStatusTimer);
+    saveStatusTimer = window.setTimeout(() => {
+      status.textContent = "Saved";
+      status.classList.remove("saving");
+    }, 350);
+  }
 }
 
 function load() {
@@ -64,14 +76,11 @@ function saleComputed(sale) {
   const taxable = state.vat ? total : 0;
   const tax = taxable * state.taxRate / 100;
   const profit = (sellPrice - unitCost) * qty;
-  let received;
-  if (sale.receivedOverride !== null && sale.receivedOverride !== undefined) {
-    received = number(sale.receivedOverride);
-  } else {
-    received = number(sale.cashKes) + number(sale.cashUsd) * number(state.usdRate);
-  }
-  if (sale.paymentMode && !sale.paymentMode.toLowerCase().includes("cash") && sale.receivedOverride === null) {
-    received = number(sale.receivedOverride);
+  let received = number(sale.cashKes) + number(sale.cashUsd) * number(state.usdRate);
+  if (sale.paymentMode && !sale.paymentMode.toLowerCase().includes("cash")) {
+    received = sale.receivedOverride !== null && sale.receivedOverride !== undefined
+      ? number(sale.receivedOverride)
+      : total;
   }
   const balance = received - total;
   return { itemName: item.name, category: item.category, unitCost, sellPrice, total, taxable, tax, profit, received, balance };
@@ -252,7 +261,11 @@ function updateSaleInput(input) {
   }
   if (field === "paymentMode") {
     const lower = input.value.toLowerCase();
-    if (lower.includes("cash")) state.sales[index].receivedOverride = null;
+    if (lower.includes("cash")) {
+      state.sales[index].receivedOverride = null;
+    } else if (lower.includes("m-pesa") || lower.includes("bank") || lower.includes("other")) {
+      state.sales[index].receivedOverride = saleComputed(state.sales[index]).total;
+    }
   }
   save();
   renderAll(false);
@@ -288,7 +301,16 @@ function addSale() {
 }
 
 function openStk(saleIndex = null) {
-  if (saleIndex !== null) $("stkAmount").value = number(saleComputed(state.sales[saleIndex]).total);
+  stkSaleIndex = saleIndex;
+  if (saleIndex !== null) {
+    const sale = state.sales[saleIndex];
+    $("stkAmount").value = number(sale.receivedOverride ?? saleComputed(sale).total);
+  } else {
+    const mpesaTotal = state.sales
+      .filter((sale) => sale.paymentMode?.toLowerCase().includes("m-pesa"))
+      .reduce((sum, sale) => sum + number(saleComputed(sale).total), 0);
+    $("stkAmount").value = mpesaTotal || number(state.sales.reduce((sum, sale) => sum + saleComputed(sale).total, 0));
+  }
   $("stkDialog").showModal();
 }
 
@@ -356,6 +378,12 @@ function bindEvents() {
     const phone = $("stkPhone").value.trim();
     const amount = number($("stkAmount").value);
     if (!phone || amount <= 0) return;
+    if (stkSaleIndex !== null && state.sales[stkSaleIndex]) {
+      state.sales[stkSaleIndex].paymentMode = "M-Pesa Prompt / Ref";
+      state.sales[stkSaleIndex].receivedOverride = amount;
+      save();
+      renderAll(false);
+    }
     const dialog = $("stkDialog");
     dialog.close();
   });
